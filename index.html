@@ -5,66 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Habitly - Daily Habit Tracker</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --navy:#0B1F3A;
-  --teal:#14B8A6;
-  --bg:#F8FAFC;
-  --white:#FFFFFF;
-  --grey:#64748B;
-  --radius:12px;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--navy);line-height:1.6}
-header{background:var(--navy);color:white;padding:32px 24px;text-align:center}
-header h1{font-size:36px}
-header p{color:#CBD5E1;margin-top:8px;font-size:16px}
-main{max-width:1100px;margin:auto;padding:24px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
-.stat{background:var(--white);padding:24px;border-radius:var(--radius);box-shadow:0 2px 10px rgba(0,0,0,0.05);text-align:center}
-.stat h2{font-size:32px;color:var(--teal)}
-.stat p{color:var(--grey);font-size:14px}
-h2.section-title{font-size:24px;margin-bottom:16px}
-.habits{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.habit{background:var(--white);padding:24px;border-radius:var(--radius);box-shadow:0 2px 10px rgba(0,0,0,0.05)}
-.habit .emoji{font-size:32px}
-.habit h3{font-size:18px;margin:12px 0 4px}
-.habit p{color:var(--grey);font-size:14px;margin-bottom:16px}
-.habit button{background:var(--teal);color:white;border:none;padding:10px 20px;border-radius:8px;font-weight:600;cursor:pointer;width:100%}
-.habit button:hover{background:var(--navy)}
-footer{background:var(--navy);color:white;text-align:center;padding:24px;margin-top:32px;font-size:14px}
-@media(max-width:768px){.stats{grid-template-columns:1fr}.habits{grid-template-columns:1fr}header h1{font-size:28px}}
-@media(max-width:360px){main{padding:16px}.stat{padding:16px}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <h1>🌱 Habitly</h1>
   <p>Build habits that stick, one day at a time</p>
-  <p>Tuesday, 22 December</p>
+  <p id="dateText">Tuesday, 22 December</p>
+  <div id="quoteBox">Loading...</div>
 </header>
 <main>
   <section>
     <div class="stats">
-      <div class="stat"><h2>3/5</h2><p>Done Today</p></div>
-      <div class="stat"><h2>12 days</h2><p>Best Streak</p></div>
-      <div class="stat"><h2>78%</h2><p>This Week</p></div>
+      <div class="stat"><h2 id="doneToday">0/0</h2><p>Done Today</p></div>
+      <div class="stat"><h2 id="bestStreak">0 days</h2><p>Best Streak</p></div>
+      <div class="stat"><h2 id="weekPct">0%</h2><p>This Week</p></div>
     </div>
+  </section>
+  <section class="add-box">
+    <h2>Add New Habit</h2>
+    <div class="add-row">
+      <input id="habitInput" type="text" placeholder="e.g. Drink Water" />
+      <button onclick="addHabit()">Add Habit</button>
+    </div>
+    <div class="emoji-row" id="emojiRow"></div>
+    <p id="msg"></p>
   </section>
   <section>
-    <h2 class="section-title">Today's Habits</h2>
-    <div class="habits">
-      <div class="habit"><div class="emoji">💧</div><h3>Drink Water</h3><p>Streak: 7 days</p><button>Complete</button></div>
-      <div class="habit"><div class="emoji">📖</div><h3>Read 10 Pages</h3><p>Streak: 12 days</p><button>Complete</button></div>
-      <div class="habit"><div class="emoji">🏃</div><h3>Morning Walk</h3><p>Streak: 5 days</p><button>Complete</button></div>
-      <div class="habit"><div class="emoji">🧘</div><h3>Meditation</h3><p>Streak: 9 days</p><button>Complete</button></div>
-      <div class="habit"><div class="emoji">💻</div><h3>Code 1 Hour</h3><p>Streak: 4 days</p><button>Complete</button></div>
-      <div class="habit"><div class="emoji">🌙</div><h3>Sleep Early</h3><p>Streak: 6 days</p><button>Complete</button></div>
-    </div>
+    <h2 style="margin-bottom:16px">Today's Habits</h2>
+    <div id="habitsList" class="habits"></div>
+    <div id="emptyState" class="empty" style="display:none">No habits yet. Add your first habit above! 🌱</div>
   </section>
 </main>
-<footer>
-  <p>Built with CodGen Frontend Internship | codgen.in</p>
-</footer>
+<footer><p>Built with CodGen Frontend Internship | codgen.in</p></footer>
+<script src="script.js"></script>
 </body>
 </html>
