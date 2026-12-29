@@ -55,6 +55,57 @@ function render(){
   document.getElementById('weekPct').textContent = pct + '%';
 }
 
+let currentFilter = "all";
+
+function getDateString(daysAgo = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  return d.toLocaleDateString("en-CA");
+}
+
+function calculateStreak(completedDates = []) {
+  let streak = 0;
+  let start = completedDates.includes(getDateString(0)) ? 0 : 1;
+  for (let i = start; ; i++) {
+    if (completedDates.includes(getDateString(i))) streak++;
+    else break;
+  }
+  return streak;
+}
+
+function getFilteredHabits() {
+  const today = getDateString(0);
+  if (currentFilter === "done") return habits.filter(h => h.completedDates?.includes(today));
+  if (currentFilter === "pending") return habits.filter(h => !h.completedDates?.includes(today));
+  return habits;
+}
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    currentFilter = btn.dataset.filter;
+    renderHabits();
+  });
+});
+
+function renderWeeklyChart() {
+  const chart = document.getElementById("weeklyChart");
+  chart.innerHTML = "";
+  for (let i = 6; i >= 0; i--) {
+    const date = getDateString(i);
+    const done = habits.filter(h => h.completedDates?.includes(date)).length;
+    const percent = habits.length ? Math.round(done / habits.length * 100) : 0;
+    const day = new Date(date + "T00:00:00").toLocaleDateString("en-US", {weekday:"short"});
+    chart.innerHTML += `
+      <div class="bar-wrap">
+        <div class="bar-value">${percent}%</div>
+        <div class="bar ${i===0 ? "today" : ""}" style="height:${Math.max(percent,4)}px"></div>
+        <div class="bar-label">${day}</div>
+      </div>`;
+  }
+}
+
 function addHabit(){
   const input = document.getElementById('habitInput');
   const msg = document.getElementById('msg');
