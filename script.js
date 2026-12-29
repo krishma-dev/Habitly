@@ -32,7 +32,7 @@ function createHabitCard(habit){
   const isDone = habit.completedDates.includes(today);
   return `<div class="habit ${isDone?'done-card':''}">
     <div class="emoji">${habit.emoji}</div>
-    <h3>${habit.completedDates.length}</h3>
+    <h3>${calculateStreak(habit.completedDates)}</h3>
     <p>Streak: ${habit.completedDates.length} days ${isDone?'• Done today ✓':''}</p>
     <div class="btn-row">
       <button class="complete-btn ${isDone?'done':''}" onclick="toggleComplete(${habit.id})">${isDone?'Undo':'Complete'}</button>
