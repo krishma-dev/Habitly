@@ -32,7 +32,7 @@ function createHabitCard(habit){
   const isDone = habit.completedDates.includes(today);
   return `<div class="habit ${isDone?'done-card':''}">
     <div class="emoji">${habit.emoji}</div>
-    <h3>${habit.name}</h3>
+    <h3>${habit.completedDates.length}</h3>
     <p>Streak: ${habit.completedDates.length} days ${isDone?'• Done today ✓':''}</p>
     <div class="btn-row">
       <button class="complete-btn ${isDone?'done':''}" onclick="toggleComplete(${habit.id})">${isDone?'Undo':'Complete'}</button>
@@ -40,19 +40,24 @@ function createHabitCard(habit){
     </div>
   </div>`;
 }
-
 function render(){
   const list = document.getElementById('habitsList');
   const empty = document.getElementById('emptyState');
   if(habits.length===0){ list.innerHTML=''; empty.style.display='block'; }
-  else{ empty.style.display='none'; list.innerHTML = habits.map(createHabitCard).join(''); }
+  else{ empty.style.display='none'; list.innerHTML = getFilteredHabits().map(createHabitCard).join(''); }
   const today = todayStr();
   const done = habits.filter(h=>h.completedDates.includes(today)).length;
   document.getElementById('doneToday').textContent = done + '/' + habits.length;
-  let best = 0; habits.forEach(h=>{ if(h.completedDates.length>best) best=h.completedDates.length; });
+  let best = Math.max(0, ...habits.map(h => calculateStreak(h.completedDates)));
   document.getElementById('bestStreak').textContent = best + ' days';
-  const pct = habits.length ? Math.round((done/habits.length)*100) : 0;
+  let weekDone = 0;
+  for(let i=0;i<7;i++){
+    const d = getDateString(i);
+    weekDone += habits.filter(h=>h.completedDates.includes(d)).length;
+  }
+  const pct = habits.length ? Math.round(weekDone/(habits.length*7)*100) : 0;
   document.getElementById('weekPct').textContent = pct + '%';
+  renderWeeklyChart();
 }
 
 let currentFilter = "all";
